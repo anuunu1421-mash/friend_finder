@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Turn Complete &bull; Christmas Friend Finder 🎄{% endblock %}
+
+{% block content %}
+<section class="card-container login-section">
+  <div class="festive-card login-card">
+    <div class="card-corner-ornament ornament-tl" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="42" height="42">
+        <path d="M24 4 L27.5 16.5 L40 16.5 L30 24 L33.5 36.5 L24 29 L14.5 36.5 L18 24 L8 16.5 L20.5 16.5 Z" fill="#E6B84C" opacity="0.9"/>
+      </svg>
+    </div>
+    <div class="card-corner-ornament ornament-tr" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="42" height="42">
+        <circle cx="18" cy="28" r="10" fill="#B22234"/>
+        <circle cx="30" cy="24" r="9" fill="#1D5A3B"/>
+        <path d="M16 18 Q24 8 32 15" stroke="#E6B84C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="eyebrow-badge">
+      <span>Draw Saved &bull; Device Ready</span>
+    </div>
+
+    <h1 class="main-heading">Your turn is complete! 🎄</h1>
+    <p class="subtitle">
+      Please pass the device to the organizer.
+    </p>
+
+    <div class="result-notice" role="status" aria-live="polite">
+      <span aria-hidden="true">🔒</span>
+      <span>
+        Your Christmas Friend assignment is permanently saved. Only the organizer can prepare the device for the next participant.
+      </span>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (() => {
+    if (window.history && window.history.pushState) {
+      window.history.replaceState(null, "", window.location.href);
+      window.history.pushState(null, "", window.location.href);
+      window.addEventListener("popstate", () => {
+        window.history.pushState(null, "", window.location.href);
+      });
+    }
+  })();
+</script>
+{% endblock %}
